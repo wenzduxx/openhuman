@@ -36,6 +36,7 @@ export default function SkillSearchBar({
         <button
           type="button"
           onClick={() => onChange('')}
+          aria-label="Clear search"
           className="absolute inset-y-0 right-3 flex items-center text-stone-400 hover:text-stone-600">
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
