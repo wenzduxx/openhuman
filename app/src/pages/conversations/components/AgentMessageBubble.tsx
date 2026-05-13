@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Markdown from 'react-markdown';
 
 import { OPENHUMAN_LINK_EVENT } from '../../../components/OpenhumanLinkModal';
@@ -15,8 +16,11 @@ import {
  * `<openhuman-link path="...">label</openhuman-link>` tag the agent
  * emits. Click dispatches an `OPENHUMAN_LINK_EVENT` window event that
  * `OpenhumanLinkModal` listens for, so the chat stays in view.
+ *
+ * ⚡ Bolt Optimization: Wrapped in React.memo to prevent unnecessary
+ * re-renders when the parent conversation list updates but this pill's props haven't changed.
  */
-function OpenhumanLinkPill({ path, label }: { path: string; label: string }) {
+const OpenhumanLinkPill = memo(({ path, label }: { path: string; label: string }) => {
   return (
     <button
       type="button"
@@ -35,15 +39,19 @@ function OpenhumanLinkPill({ path, label }: { path: string; label: string }) {
       </svg>
     </button>
   );
-}
+});
 
-export function BubbleMarkdown({
+/**
+ * ⚡ Bolt Optimization: Wrapped in React.memo to prevent re-parsing and re-rendering
+ * the markdown content unless the message content or tone actually changes.
+ */
+export const BubbleMarkdown = memo(({
   content,
   tone = 'agent',
 }: {
   content: string;
   tone?: 'agent' | 'user';
-}) {
+}) => {
   const proseTone =
     tone === 'user'
       ? 'prose-invert prose-p:text-white prose-li:text-white prose-a:text-white prose-code:text-white prose-strong:text-white prose-headings:text-white [&_li::marker]:text-white/85'
@@ -75,9 +83,13 @@ export function BubbleMarkdown({
       </Markdown>
     </div>
   );
-}
+});
 
-export function TableCellMarkdown({ content }: { content: string }) {
+/**
+ * ⚡ Bolt Optimization: Wrapped in React.memo to avoid re-rendering table cells
+ * unnecessarily during conversation list updates.
+ */
+export const TableCellMarkdown = memo(({ content }: { content: string }) => {
   return (
     <div className="prose prose-sm max-w-none text-sm text-stone-700 prose-p:my-0 prose-ul:my-0 prose-ol:my-0 prose-li:my-0 prose-code:text-xs prose-code:text-primary-700 prose-a:text-primary-500 prose-strong:text-stone-900 prose-headings:text-sm prose-headings:font-semibold [&_li::marker]:text-stone-700 [&_ul]:my-0 [&_ol]:my-0 [&_ul]:pl-0 [&_ol]:pl-0 [&_ul]:list-inside [&_ol]:list-inside [&_li]:pl-0 [&_li_p]:inline [&_li_p]:m-0">
       <Markdown
@@ -101,15 +113,20 @@ export function TableCellMarkdown({ content }: { content: string }) {
       </Markdown>
     </div>
   );
-}
+});
 
-export function AgentMessageBubble({
+/**
+ * ⚡ Bolt Optimization: Wrapped in React.memo to prevent expensive re-parsing
+ * of markdown and table structures for historical chat messages when new messages
+ * are added to the conversation list.
+ */
+export const AgentMessageBubble = memo(({
   content,
   position = 'single',
 }: {
   content: string;
   position?: AgentBubblePosition;
-}) {
+}) => {
   const segments = parseBubbleSegments(content);
   const textContent = segments
     .filter(s => s.kind === 'text')
@@ -181,4 +198,4 @@ export function AgentMessageBubble({
       )}
     </>
   );
-}
+});
