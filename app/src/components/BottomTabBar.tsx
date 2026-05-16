@@ -137,6 +137,15 @@ const tabs = [
   },
 ];
 
+// data-walkthrough attributes for the Joyride walkthrough steps.
+// Maps tab ids to their walkthrough target names.
+const WALKTHROUGH_ATTR: Record<string, string> = {
+  chat: 'tab-chat',
+  skills: 'tab-skills',
+  notifications: 'tab-notifications',
+  settings: 'tab-settings',
+};
+
 const BottomTabBar = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -210,18 +219,10 @@ const BottomTabBar = () => {
           {tabs.map(tab => {
             const active = isActive(tab.path);
             const showBadge = tab.id === 'notifications' && unreadCount > 0;
-            // data-walkthrough attributes for the Joyride walkthrough steps.
-            // Maps tab ids to their walkthrough target names.
-            const walkthroughAttr: Record<string, string> = {
-              chat: 'tab-chat',
-              skills: 'tab-skills',
-              notifications: 'tab-notifications',
-              settings: 'tab-settings',
-            };
             return (
               <button
                 key={tab.id}
-                data-walkthrough={walkthroughAttr[tab.id]}
+                data-walkthrough={WALKTHROUGH_ATTR[tab.id]}
                 onClick={() => navigate(tab.path)}
                 className={`group relative flex items-center px-2 py-2 rounded-sm text-sm transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                   active
