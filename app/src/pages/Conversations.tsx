@@ -853,21 +853,42 @@ const Conversations = ({ variant = 'page', composer = 'text' }: ConversationsPro
     }
   };
 
-  const selectedThreadToolTimeline = selectedThreadId
+  const selectedThreadToolTimeline = useMemo(() => selectedThreadId
     ? (toolTimelineByThread[selectedThreadId] ?? [])
-    : [];
-  const visibleMessages = messages.filter(msg => !msg.extraMetadata?.hidden);
+    : [], [selectedThreadId, toolTimelineByThread]);
+
+  // Memoize visible messages to prevent filtering on every keystroke (inputValue state change).
+  const visibleMessages = useMemo(() => {
+    return messages.filter(msg => !msg.extraMetadata?.hidden);
+  }, [messages]);
+
   const hasVisibleMessages = visibleMessages.length > 0;
   const latestVisibleMessage = visibleMessages[visibleMessages.length - 1] ?? null;
-  const latestVisibleAgentMessage = [...visibleMessages]
-    .reverse()
-    .find(msg => msg.sender === 'agent');
-  const activeSubagentTimelineEntry = selectedThreadToolTimeline.find(
-    entry => entry.status === 'running' && entry.name.startsWith('subagent:')
-  );
-  const activeToolTimelineEntry = [...selectedThreadToolTimeline]
-    .reverse()
-    .find(entry => entry.status === 'running' && !entry.name.startsWith('subagent:'));
+
+  // Memoize reverse iteration to prevent allocating new arrays on every render/keystroke.
+  const latestVisibleAgentMessage = useMemo(() => {
+    for (let i = visibleMessages.length - 1; i >= 0; i--) {
+      if (visibleMessages[i].sender === 'agent') return visibleMessages[i];
+    }
+    return undefined;
+  }, [visibleMessages]);
+
+  // Memoize derived timeline entries.
+  const activeSubagentTimelineEntry = useMemo(() => {
+    return selectedThreadToolTimeline.find(
+      entry => entry.status === 'running' && entry.name.startsWith('subagent:')
+    );
+  }, [selectedThreadToolTimeline]);
+
+  const activeToolTimelineEntry = useMemo(() => {
+    for (let i = selectedThreadToolTimeline.length - 1; i >= 0; i--) {
+      const entry = selectedThreadToolTimeline[i];
+      if (entry.status === 'running' && !entry.name.startsWith('subagent:')) {
+        return entry;
+      }
+    }
+    return undefined;
+  }, [selectedThreadToolTimeline]);
   const selectedInferenceStatus = selectedThreadId
     ? (inferenceStatusByThread[selectedThreadId] ?? null)
     : null;

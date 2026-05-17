@@ -1,0 +1,3 @@
+## 2024-05-16 - Memoizing Array Operations in Rapid-Update Components
+**Learning:** In components with state that updates frequently (like `inputValue` in a chat interface), doing unmemoized derived array operations (`[...array].reverse()`, `.filter()`) on large arrays (like message lists or tool timelines) can cause significant rendering bottlenecks and O(N) re-allocations on every single keystroke.
+**Action:** Always use `useMemo` for derived states like reversed arrays, filtered lists, or find operations on lists, especially when the component handles rapid interactions (e.g., typing). This ensures the O(N) operations only run when the underlying data (e.g., `messages`) changes, rather than on every state update.
