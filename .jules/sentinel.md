@@ -1,0 +1,4 @@
+## 2026-05-19 - Exposing Authorization Header in Console Logs
+**Vulnerability:** The `apiClient.ts` in the frontend was logging all HTTP request options to the console using `console.log('request', { url, headers, body, method });`. This included the raw `headers` object, which contained the user's `Authorization: Bearer <token>`.
+**Learning:** Even internal debugging/telemetry statements like `console.log` can inadvertently leak highly sensitive secrets (JWT tokens) to the browser's developer console, which could be accessed by malicious extensions, users copying logs, or XSS attacks reading the console.
+**Prevention:** Always sanitize/redact sensitive keys (like `Authorization`, passwords, API keys) from objects *before* logging them, especially in central interceptors/clients where all requests pass through.

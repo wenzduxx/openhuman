@@ -66,7 +66,12 @@ class ApiClient {
     const url = `${baseUrl}${endpoint}`;
     const headers = await this.buildHeaders({ ...options, requireAuth });
 
-    console.log('request', { url, headers, body, method });
+    // 🛡️ Sentinel: Redact authorization header from logs to prevent token leakage
+    const logHeaders = { ...headers } as Record<string, string>;
+    if (logHeaders.Authorization) {
+      logHeaders.Authorization = '[REDACTED]';
+    }
+    console.log('request', { url, headers: logHeaders, body, method });
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
