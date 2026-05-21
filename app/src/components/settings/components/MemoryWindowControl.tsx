@@ -151,7 +151,7 @@ const MemoryWindowControl = ({ onError, onSaved }: Props) => {
               data-testid={`memory-window-option-${option}`}
               disabled={!loaded || (saving !== null && !isSaving)}
               onClick={() => void select(option)}
-              className={`text-left rounded-md border px-3 py-2 transition-colors ${
+              className={`text-left rounded-md border px-3 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 ${
                 isActive ? 'border-primary bg-primary/10' : 'border-border hover:bg-accent/40'
               } disabled:opacity-60 disabled:cursor-not-allowed`}>
               <div className="flex items-center justify-between gap-1 min-w-0">
