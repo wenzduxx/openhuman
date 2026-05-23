@@ -1,0 +1,3 @@
+## 2026-05-23 - Standardize List Item Focus States
+**Learning:** The use of `focus:ring-0` and `focus:border-inherit` on interactive list items (like SettingsMenuItem) creates an accessibility anti-pattern by removing the visible focus indicator for keyboard users. Adding a standard focus ring (`focus-visible:ring-2`) inside a dense list requires the `relative` and `focus-visible:z-10` utility classes so the focus ring can correctly overlap adjacent elements without being obscured.
+**Action:** Always replace `focus:ring-0` with standard `focus-visible:ring-2 focus-visible:ring-primary-500/40` on interactive elements, and append `relative focus-visible:z-10` on dense list items to ensure proper focus ring rendering.
