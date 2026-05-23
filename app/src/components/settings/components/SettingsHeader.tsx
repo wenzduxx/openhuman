@@ -25,7 +25,7 @@ const SettingsHeader = ({
         {showBackButton && onBack && (
           <button
             onClick={onBack}
-            className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-stone-100 transition-colors mr-2"
+            className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-stone-100 transition-colors mr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             aria-label="Go back">
             <svg
               className="w-4 h-4 text-stone-500"
@@ -51,7 +51,7 @@ const SettingsHeader = ({
                   {crumb.onClick ? (
                     <button
                       onClick={crumb.onClick}
-                      className="text-xs text-stone-400 hover:text-stone-600 transition-colors">
+                      className="text-xs text-stone-400 hover:text-stone-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 rounded-sm">
                       {crumb.label}
                     </button>
                   ) : (
