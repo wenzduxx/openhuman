@@ -29,9 +29,11 @@ const CronJobsPanel = () => {
   const loadCoreCronJobs = useCallback(async () => {
     const response = await openhumanCronList();
     const sorted = [...response.result].sort((a, b) => {
-      const aTs = new Date(a.next_run).getTime();
-      const bTs = new Date(b.next_run).getTime();
-      return aTs - bTs;
+      // ⚡ Bolt: Optimize date sorting by using lexicographical string comparison
+      // instead of parsing ISO 8601 strings into Date objects.
+      if (a.next_run < b.next_run) return -1;
+      if (a.next_run > b.next_run) return 1;
+      return 0;
     });
     setCoreJobs(sorted);
   }, []);
