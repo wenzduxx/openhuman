@@ -37,7 +37,10 @@ export function groupItemsByTime(items: ActionableItem[]): TimeGroup[] {
     return items.sort((a, b) => {
       const priorityDiff = priorityOrder[a.priority] - priorityOrder[b.priority];
       if (priorityDiff !== 0) return priorityDiff;
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      // ⚡ Bolt: Use direct string comparison for ISO 8601 dates to avoid Date object allocation
+      if (b.createdAt < a.createdAt) return -1;
+      if (b.createdAt > a.createdAt) return 1;
+      return 0;
     });
   };
 

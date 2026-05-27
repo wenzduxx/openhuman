@@ -28,10 +28,11 @@ const CronJobsPanel = () => {
 
   const loadCoreCronJobs = useCallback(async () => {
     const response = await openhumanCronList();
+    // ⚡ Bolt: Use direct string comparison for ISO 8601 dates to avoid Date object allocation
     const sorted = [...response.result].sort((a, b) => {
-      const aTs = new Date(a.next_run).getTime();
-      const bTs = new Date(b.next_run).getTime();
-      return aTs - bTs;
+      if (a.next_run < b.next_run) return -1;
+      if (a.next_run > b.next_run) return 1;
+      return 0;
     });
     setCoreJobs(sorted);
   }, []);

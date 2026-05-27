@@ -948,7 +948,12 @@ const Conversations = ({ variant = 'page', composer = 'text' }: ConversationsPro
 
   const sortedThreads = useMemo(() => {
     return [...filteredThreads].sort(
-      (a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime()
+      // ⚡ Bolt: Use direct string comparison for ISO 8601 dates to avoid Date object allocation
+      (a, b) => {
+        if (b.lastMessageAt < a.lastMessageAt) return -1;
+        if (b.lastMessageAt > a.lastMessageAt) return 1;
+        return 0;
+      }
     );
   }, [filteredThreads]);
 
