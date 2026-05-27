@@ -153,7 +153,7 @@ If the tray fails to initialize with "GTK has not been initialized", rebuild aft
 
 Manual download links (all platforms):
 
-- Website: https://tinyhuman.ai/openhuman
+- Website: https://tinyhumans.ai/openhuman
 - Latest release: https://github.com/tinyhumansai/openhuman/releases/latest
 
 ## Troubleshooting
