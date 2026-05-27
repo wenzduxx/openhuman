@@ -30,6 +30,7 @@ import { AgentChatPanel } from './Conversations';
 function makeAccountId(): string {
   const c = globalThis.crypto;
   if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+  // SECURITY: CWE-338 — Use cryptographically secure random values instead of Math.random
   if (c && typeof c.getRandomValues === 'function') {
     const bytes = new Uint8Array(4);
     c.getRandomValues(bytes);

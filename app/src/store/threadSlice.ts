@@ -159,8 +159,9 @@ export const addInferenceResponse = createAsyncThunk(
 
     const message: ThreadMessage = {
       id:
+        // SECURITY: CWE-338 — Use cryptographically secure random values
         payload.messageId ??
-        `msg_${globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`}`,
+        `msg_${globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : globalThis.crypto?.getRandomValues ? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('') : `${Date.now()}-${Math.random().toString(36).slice(2)}`}`,
       content: payload.content,
       type: payload.type ?? 'text',
       extraMetadata: payload.extraMetadata ?? {},

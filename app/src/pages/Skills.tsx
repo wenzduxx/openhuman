@@ -300,7 +300,16 @@ export default function Skills() {
   const [uninstallCandidate, setUninstallCandidate] = useState<SkillSummary | null>(null);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const addToast = useCallback((toast: Omit<ToastNotification, 'id'>) => {
-    const newToast: ToastNotification = { ...toast, id: `toast-${Date.now()}-${Math.random()}` };
+    // SECURITY: CWE-338 — Use cryptographically secure random values
+    const idSuffix =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : typeof crypto !== 'undefined' && 'getRandomValues' in crypto
+          ? Array.from(crypto.getRandomValues(new Uint8Array(4)), b =>
+              b.toString(16).padStart(2, '0')
+            ).join('')
+          : Math.random().toString(36).slice(2);
+    const newToast: ToastNotification = { ...toast, id: `toast-${Date.now()}-${idSuffix}` };
     setToasts(prev => [...prev, newToast]);
   }, []);
   const removeToast = useCallback((id: string) => {
