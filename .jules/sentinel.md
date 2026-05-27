@@ -1,0 +1,4 @@
+## 2024-05-27 - Fix sensitive data leak in API client logging
+**Vulnerability:** The API client in `app/src/services/apiClient.ts` was using `console.log` to log all outgoing HTTP requests, including the full headers object. Since the `Authorization` header is added to the headers object in `buildHeaders`, the full bearer token was being logged in plaintext to the console.
+**Learning:** `console.log` emits logs in production/default settings. Request/response loggers should use `console.debug` to prevent noisy logs, and must sanitize the payload before logging to strip out sensitive info like passwords, tokens, API keys, etc.
+**Prevention:** Always use `console.debug` for debugging logs, and wrap objects being logged with `sanitizeForLogging` before emitting to ensure no sensitive credentials are leaked into the application logs or stack traces.
