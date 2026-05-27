@@ -119,7 +119,7 @@ const PayAsYouGoCard = ({
                     if (e.key === 'Enter') handleCustomTopUp();
                   }}
                   placeholder="Enter amount"
-                  className="w-full border-0 bg-transparent px-3 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-0"
+                  className="w-full border-0 bg-transparent px-3 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:rounded-lg"
                 />
               </div>
               <p className="mt-2 text-xs text-stone-500">
