@@ -1,0 +1,3 @@
+## 2026-05-27 - Lexicographical Date string comparison speedup
+**Learning:** Comparing ISO 8601 date strings directly (using `<` and `>`) provides a measurable speedup in `Array.prototype.sort()` loops compared to creating `new Date(dateString)` objects and comparing their milliseconds. The string comparison natively works correctly for standard ISO 8601 format without paying the cost of regex parsing and V8 object allocation. This was useful for removing unnecessary render overhead in several panels with large lists (CronJobsPanel, Intelligence utils, Conversation threads).
+**Action:** When sorting arrays based on ISO 8601 timestamps, use lexicographical string comparison rather than instantiating transient Date objects.
