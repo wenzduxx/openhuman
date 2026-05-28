@@ -1042,23 +1042,14 @@ const Conversations = ({ variant = 'page', composer = 'text' }: ConversationsPro
               </p>
             ) : (
               sortedThreads.map(thread => (
-                <div
+                <button
+                  type="button"
                   key={thread.id}
-                  role="button"
-                  tabIndex={0}
                   onClick={() => {
                     dispatch(setSelectedThread(thread.id));
                     void dispatch(loadThreadMessages(thread.id));
                   }}
-                  onKeyDown={e => {
-                    if (e.target !== e.currentTarget) return;
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      dispatch(setSelectedThread(thread.id));
-                      void dispatch(loadThreadMessages(thread.id));
-                    }
-                  }}
-                  className={`w-full text-left px-4 py-3 border-b border-stone-50 transition-colors group cursor-pointer ${
+                  className={`w-full text-left px-4 py-3 border-b border-stone-50 transition-colors group cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 focus-visible:z-10 ${
                     selectedThreadId === thread.id
                       ? 'bg-primary-50 border-l-2 border-l-primary-500'
                       : 'hover:bg-stone-50'
@@ -1115,7 +1106,7 @@ const Conversations = ({ variant = 'page', composer = 'text' }: ConversationsPro
                       </span>
                     )}
                   </div> */}
-                </div>
+                </button>
               ))
             )}
           </div>
