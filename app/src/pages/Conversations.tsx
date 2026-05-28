@@ -947,9 +947,12 @@ const Conversations = ({ variant = 'page', composer = 'text' }: ConversationsPro
   }, [threads, selectedLabel]);
 
   const sortedThreads = useMemo(() => {
-    return [...filteredThreads].sort(
-      (a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime()
-    );
+    // perf: avoid Date parsing overhead for ISO 8601 strings, use lexical string comparison
+    return [...filteredThreads].sort((a, b) => {
+      if (a.lastMessageAt < b.lastMessageAt) return 1;
+      if (a.lastMessageAt > b.lastMessageAt) return -1;
+      return 0;
+    });
   }, [filteredThreads]);
 
   const allLabels = useMemo(() => {
