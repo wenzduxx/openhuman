@@ -1,4 +1,5 @@
 import type { ApiError } from '../types/api';
+import { sanitizeForLogging } from '../utils/sanitize';
 import { getBackendUrl } from './backendUrl';
 import { getClientVersionHeaders } from './clientVersionHeaders';
 
@@ -66,7 +67,8 @@ class ApiClient {
     const url = `${baseUrl}${endpoint}`;
     const headers = await this.buildHeaders({ ...options, requireAuth });
 
-    console.log('request', { url, headers, body, method });
+    // SECURITY: CWE-532 — Prevent sensitive data (like tokens in headers/body) from being logged to console in plaintext
+    console.debug('request', sanitizeForLogging({ url, headers, body, method }));
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
